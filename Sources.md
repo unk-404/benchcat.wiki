@@ -3,26 +3,27 @@
 Cards below are generated from mock inputs by `cargo run --example sources`.
 Each card is parsed by the corresponding `.oops` source or built-in adapter.
 
-| Format | Parser | Description |
-|---|---|---|
-| `go` | [`sources/go.oops`](https://github.com/unk-404/benchcat/blob/master/sources/go.oops) | go test -bench columns; ns/op |
-| `jmh` | [`sources/jmh.oops`](https://github.com/unk-404/benchcat/blob/master/sources/jmh.oops) | JMH JSON; ns/op lower is better |
-| `google` | [`sources/google.oops`](https://github.com/unk-404/benchcat/blob/master/sources/google.oops) | cpu_time normalised to ns/op |
-| `google-console` | [`sources/google_console.oops`](https://github.com/unk-404/benchcat/blob/master/sources/google_console.oops) | BM_ columns copied from the console table |
-| `swift` | [`sources/swift.oops`](https://github.com/unk-404/benchcat/blob/master/sources/swift.oops) | swift-benchmark --format json |
-| `androidx` | [`sources/androidx.oops`](https://github.com/unk-404/benchcat/blob/master/sources/androidx.oops) | benchmarkData.json; ns/op or ms/op |
-| `phpbench` | [`sources/phpbench.oops`](https://github.com/unk-404/benchcat/blob/master/sources/phpbench.oops) | PHPBench JSONL report |
-| `techempower` | [`sources/techempower.oops`](https://github.com/unk-404/benchcat/blob/master/sources/techempower.oops) | results.json rawData; req/s higher is better |
-| `benchmark-test-human` | [`sources/benchmark_test_human.oops`](https://github.com/unk-404/benchcat/blob/master/sources/benchmark_test_human.oops) | Dart benchmark_test default output |
-| `benchmark-test-benchmarkjs` | [`sources/benchmark_test_benchmarkjs.oops`](https://github.com/unk-404/benchcat/blob/master/sources/benchmark_test_benchmarkjs.oops) | Dart benchmark_test --output=benchmarkjs |
-| `benchmark-runner` | [`sources/benchmark_runner.oops`](https://github.com/unk-404/benchcat/blob/master/sources/benchmark_runner.oops) | Dart benchmark_runner report blocks |
-| `criterion` | [`sources/criterion.oops`](https://github.com/unk-404/benchcat/blob/master/sources/criterion.oops) | criterion target directory |
-| `benchmark-test-jsonl` | built-in | Dart benchmark_test --output=jsonl |
-| `hyperfine` | built-in | hyperfine --export-json |
+| Format | OOPS | Parser | Description |
+|---|---|---|---|
+| `go` | OOPS v1 | [`sources/go.oops`](https://github.com/unk-404/benchcat/blob/master/sources/go.oops) | go test -bench columns; ns/op |
+| `jmh` | OOPS v1 | [`sources/jmh.oops`](https://github.com/unk-404/benchcat/blob/master/sources/jmh.oops) | JMH JSON; ns/op lower is better |
+| `google` | OOPS v1 | [`sources/google.oops`](https://github.com/unk-404/benchcat/blob/master/sources/google.oops) | cpu_time normalised to ns/op |
+| `google-console` | OOPS v1 | [`sources/google_console.oops`](https://github.com/unk-404/benchcat/blob/master/sources/google_console.oops) | BM_ columns copied from the console table |
+| `swift` | OOPS v1 | [`sources/swift.oops`](https://github.com/unk-404/benchcat/blob/master/sources/swift.oops) | swift-benchmark --format json |
+| `androidx` | OOPS v1 | [`sources/androidx.oops`](https://github.com/unk-404/benchcat/blob/master/sources/androidx.oops) | benchmarkData.json; ns/op or ms/op |
+| `phpbench` | OOPS v1 | [`sources/phpbench.oops`](https://github.com/unk-404/benchcat/blob/master/sources/phpbench.oops) | PHPBench JSONL report |
+| `techempower` | OOPS v1 | [`sources/techempower.oops`](https://github.com/unk-404/benchcat/blob/master/sources/techempower.oops) | results.json rawData; req/s higher is better |
+| `benchmark-test-human` | OOPS v1 | [`sources/benchmark_test_human.oops`](https://github.com/unk-404/benchcat/blob/master/sources/benchmark_test_human.oops) | Dart benchmark_test default output |
+| `benchmark-test-benchmarkjs` | OOPS v1 | [`sources/benchmark_test_benchmarkjs.oops`](https://github.com/unk-404/benchcat/blob/master/sources/benchmark_test_benchmarkjs.oops) | Dart benchmark_test --output=benchmarkjs |
+| `benchmark-runner` | OOPS v1 | [`sources/benchmark_runner.oops`](https://github.com/unk-404/benchcat/blob/master/sources/benchmark_runner.oops) | Dart benchmark_runner report blocks |
+| `criterion` | OOPS v1 | [`sources/criterion.oops`](https://github.com/unk-404/benchcat/blob/master/sources/criterion.oops) | criterion target directory |
+| `benchmark-test-jsonl` | built-in | built-in | Dart benchmark_test --output=jsonl |
+| `benchmarkdotnet` | OOPS v2 | [`sources/benchmarkdotnet.oops`](https://github.com/unk-404/benchcat/blob/master/sources/benchmarkdotnet.oops) | C#/.NET Markdown and CSV tables; ns/op or us/op |
+| `hyperfine` | built-in | built-in | hyperfine --export-json |
 
 ## Go testing
 
-`go`
+`go` · **OOPS v1**
 
 ![Go testing](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/go.svg)
 
@@ -32,7 +33,7 @@ Source preset: [`sources/go.oops`](https://github.com/unk-404/benchcat/blob/mast
 
 ## JMH
 
-`jmh`
+`jmh` · **OOPS v1**
 
 ![JMH](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/jmh.svg)
 
@@ -42,7 +43,7 @@ Source preset: [`sources/jmh.oops`](https://github.com/unk-404/benchcat/blob/mas
 
 ## Google Benchmark JSON
 
-`google`
+`google` · **OOPS v1**
 
 ![Google Benchmark JSON](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/google.svg)
 
@@ -52,7 +53,7 @@ Source preset: [`sources/google.oops`](https://github.com/unk-404/benchcat/blob/
 
 ## Google Benchmark console
 
-`google-console`
+`google-console` · **OOPS v1**
 
 ![Google Benchmark console](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/google-console.svg)
 
@@ -62,7 +63,7 @@ Source preset: [`sources/google_console.oops`](https://github.com/unk-404/benchc
 
 ## swift-benchmark
 
-`swift`
+`swift` · **OOPS v1**
 
 ![swift-benchmark](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/swift.svg)
 
@@ -72,7 +73,7 @@ Source preset: [`sources/swift.oops`](https://github.com/unk-404/benchcat/blob/m
 
 ## AndroidX Benchmark
 
-`androidx`
+`androidx` · **OOPS v1**
 
 ![AndroidX Benchmark](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/androidx.svg)
 
@@ -82,7 +83,7 @@ Source preset: [`sources/androidx.oops`](https://github.com/unk-404/benchcat/blo
 
 ## PHPBench
 
-`phpbench`
+`phpbench` · **OOPS v1**
 
 ![PHPBench](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/phpbench.svg)
 
@@ -92,7 +93,7 @@ Source preset: [`sources/phpbench.oops`](https://github.com/unk-404/benchcat/blo
 
 ## TechEmpower
 
-`techempower`
+`techempower` · **OOPS v1**
 
 ![TechEmpower](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/techempower.svg)
 
@@ -102,7 +103,7 @@ Source preset: [`sources/techempower.oops`](https://github.com/unk-404/benchcat/
 
 ## benchmark_test human
 
-`benchmark-test-human`
+`benchmark-test-human` · **OOPS v1**
 
 ![benchmark_test human](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/benchmark-test-human.svg)
 
@@ -112,7 +113,7 @@ Source preset: [`sources/benchmark_test_human.oops`](https://github.com/unk-404/
 
 ## benchmark_test BenchmarkJS
 
-`benchmark-test-benchmarkjs`
+`benchmark-test-benchmarkjs` · **OOPS v1**
 
 ![benchmark_test BenchmarkJS](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/benchmark-test-benchmarkjs.svg)
 
@@ -122,7 +123,7 @@ Source preset: [`sources/benchmark_test_benchmarkjs.oops`](https://github.com/un
 
 ## benchmark_runner
 
-`benchmark-runner`
+`benchmark-runner` · **OOPS v1**
 
 ![benchmark_runner](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/benchmark-runner.svg)
 
@@ -132,7 +133,7 @@ Source preset: [`sources/benchmark_runner.oops`](https://github.com/unk-404/benc
 
 ## Criterion
 
-`criterion`
+`criterion` · **OOPS v1**
 
 ![Criterion](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/criterion.svg)
 
@@ -142,15 +143,25 @@ Source preset: [`sources/criterion.oops`](https://github.com/unk-404/benchcat/bl
 
 ## benchmark_test JSONL
 
-`benchmark-test-jsonl`
+`benchmark-test-jsonl` · **built-in**
 
 ![benchmark_test JSONL](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/benchmark-test-jsonl.svg)
 
 Dart benchmark_test --output=jsonl
 
+## BenchmarkDotNet
+
+`benchmarkdotnet` · **OOPS v2**
+
+![BenchmarkDotNet](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/benchmarkdotnet.svg)
+
+C#/.NET Markdown and CSV tables; ns/op or us/op
+
+Source preset: [`sources/benchmarkdotnet.oops`](https://github.com/unk-404/benchcat/blob/master/sources/benchmarkdotnet.oops)
+
 ## hyperfine
 
-`hyperfine`
+`hyperfine` · **built-in**
 
 ![hyperfine](https://raw.githubusercontent.com/unk-404/benchcat/master/assets/sources/hyperfine.svg)
 
